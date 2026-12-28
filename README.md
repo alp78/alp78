@@ -24,5 +24,5 @@ The companies, people and prices in the images are fictional.
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/technologies-narrow-dark.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/technologies-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/technologies-narrow-light.svg">
-  <img src="assets/technologies-light.svg" alt="Cloud and infrastructure: Azure, GCP, Terraform, Docker. Data: SQL Server, PostgreSQL, BigQuery, dbt. Programming: .NET, Python, Kotlin, Swift, Rust, JavaScript. AI: Claude Code, MCP, LangChain, Vertex AI." width="824">
+  <img src="assets/technologies-light.svg" alt="Cloud and infrastructure: Azure, GCP, Terraform, Docker, Kubernetes, Linux. Data: SQL Server, PostgreSQL, BigQuery, dbt, Snowflake, Airflow. Programming: .NET, Python, Kotlin, Swift, Rust, JavaScript. AI: Claude Code, MCP, LangChain, Vertex AI, Copilot, n8n." width="824">
 </picture></a></p>

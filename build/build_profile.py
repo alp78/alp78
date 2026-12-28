@@ -220,10 +220,10 @@ def card(app):
 # Technologies
 
 STACK = [
-    ("Cloud and infrastructure", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("terraform.svg", "Terraform"), ("docker.svg", "Docker")]),
-    ("Data", [("sql-server.svg", "SQL Server"), ("postgresql.svg", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("dbt.png", "dbt")]),
+    ("Cloud and infrastructure", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("terraform.svg", "Terraform"), ("docker.svg", "Docker"), ("kubernetes.svg", "Kubernetes"), ("linux.webp", "Linux")]),
+    ("Data", [("sql-server.svg", "SQL Server"), ("postgresql.svg", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("dbt.png", "dbt"), ("snowflake.svg", "Snowflake"), ("airflow.svg", "Airflow")]),
     ("Programming", [("dotnet.svg", ".NET"), ("python.svg", "Python"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift"), ("rust.svg", "Rust"), ("javascript.svg", "JavaScript")]),
-    ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI")]),
+    ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI"), ("copilot.svg", "Copilot"), ("n8n.svg", "n8n")]),
 ]
 
 
