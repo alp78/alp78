@@ -222,7 +222,7 @@ def card(app):
 STACK = [
     ("Cloud and infrastructure", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("terraform.svg", "Terraform"), ("docker.svg", "Docker")]),
     ("Data", [("sql-server.svg", "SQL Server"), ("postgresql.svg", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("dbt.png", "dbt")]),
-    ("Programming", [("dotnet.svg", ".NET"), ("python.svg", "Python"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift")]),
+    ("Programming", [("dotnet.svg", ".NET"), ("python.svg", "Python"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift"), ("rust.svg", "Rust"), ("javascript.svg", "JavaScript")]),
     ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI")]),
 ]
 
@@ -231,13 +231,15 @@ def stack(theme, narrow):
     c = THEMES[theme]
     columns, w, gap = (2, 400, 10) if narrow else (4, 846, 14)
     pw = (w - gap * (columns - 1)) / columns
-    ph = 238
-    rows = len(STACK) // columns
-    h = rows * ph + (rows - 1) * gap
+    # The panels of one row share the height of its longest list.
+    rows = [STACK[i:i + columns] for i in range(0, len(STACK), columns)]
+    heights = [62 + 44 * max(len(items) for _, items in row) for row in rows]
+    h = sum(heights) + gap * (len(rows) - 1)
     pad = 18
     body = ""
     for i, (title, items) in enumerate(STACK):
-        x, y = (i % columns) * (pw + gap), (i // columns) * (ph + gap)
+        row, column = divmod(i, columns)
+        x, y, ph = column * (pw + gap), sum(heights[:row]) + row * gap, heights[row]
         body += rect(x, y, pw, ph, 22, c["panel"]) + text(title, x + pad, y + 32, 14.5, c["accent"])
         for j, (logo, name) in enumerate(items):
             ty = y + 48 + j * 44
