@@ -7,8 +7,8 @@
 Run with: uv run build/build_profile.py
 
 Text is written as outlines, because an SVG shown by GitHub cannot load a font.
-Every image has a light and a dark version, and the wide ones have a version
-for phones. The README chooses between them with <picture>.
+The buttons and the technologies have a light and a dark version, and the
+technologies have one for phones. The README chooses between them with <picture>.
 """
 import base64
 import io
@@ -26,11 +26,9 @@ WORDMARKS = json.loads((HERE / "marks/wordmarks.json").read_text())
 
 # The colours of peringer.ch, light and dark.
 THEMES = {
-    "light": dict(ink="#213140", muted="#5e6a75", accent="#12648a", on_accent="#fbfcfd", panel="#e9edf1", line="#909ba5", nuit="#213140"),
-    "dark": dict(ink="#dde5ec", muted="#9dabb8", accent="#6fb9dc", on_accent="#121a22", panel="#1c2833", line="#7f8c98", nuit="#283b4d"),
+    "light": dict(ink="#213140", accent="#12648a", on_accent="#fbfcfd", panel="#e9edf1", line="#909ba5"),
+    "dark": dict(ink="#dde5ec", accent="#6fb9dc", on_accent="#121a22", panel="#1c2833", line="#7f8c98"),
 }
-PAPER = "#fbfcfd"
-NODE = "#6fb9dc"  # the blue of the mark on a dark ground
 
 
 # Text
@@ -55,7 +53,7 @@ def font_for(face, weight):
     return _fonts[face, weight]
 
 
-def shape(value, size, face, weight, tracking):
+def shape(value, size, face, weight):
     font = font_for(face, weight)
     buffer = hb.Buffer()
     buffer.add_str(value)
@@ -67,18 +65,18 @@ def shape(value, size, face, weight, tracking):
         if info.codepoint == 0:
             raise ValueError(f"no glyph in {face} for a character of {value!r}")
         glyphs.append((info.codepoint, x + pos.x_offset * scale))
-        x += pos.x_advance * scale + tracking * size
-    return font, scale, glyphs, x - tracking * size
+        x += pos.x_advance * scale
+    return font, scale, glyphs, x
 
 
-def measure(value, size, face="display", weight=600, tracking=0.0):
-    return shape(value, size, face, weight, tracking)[3]
+def measure(value, size, face="display", weight=600):
+    return shape(value, size, face, weight)[3]
 
 
-def text(value, x, y, size, fill, face="display", weight=600, tracking=0.0, opacity=None):
+def text(value, x, y, size, fill, face="display", weight=600, opacity=None):
     from fontTools.pens.transformPen import TransformPen
 
-    font, scale, glyphs, _ = shape(value, size, face, weight, tracking)
+    font, scale, glyphs, _ = shape(value, size, face, weight)
     pen = SVGPathPen(None, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
     for glyph, offset in glyphs:
         font.draw_glyph_with_pen(glyph, TransformPen(pen, (scale, 0, 0, -scale, x + offset, y)))
@@ -114,60 +112,11 @@ def picture(path, x, y, w, h, extra=""):
     return f'<image x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"{" " + extra if extra else ""} href="data:image/{kind};base64,{data}"/>'
 
 
-def mark(x, y, size, ink, node):
-    """The P of PERINGER: six blocks and a node on a 100-unit box."""
-    blocks = [(8, 8, 22, 6), (8, 39, 22, 6), (8, 70, 22, 6), (37, 8, 55, 11), (70, 39, 22, 6), (37, 70, 22, 6)]
-    body = "".join(rect(bx, by, bw, 22, r, ink) for bx, by, bw, r in blocks)
-    return f'<g transform="translate({x:g} {y:g}) scale({size / 100:g})">{body}<circle cx="48" cy="50" r="10" fill="{node}"/></g>'
-
-
-def flag(x, y, size):
-    u = size / 32
-    return (rect(x, y, size, size, size * .16, "#da291c")
-            + f'<path fill="#fff" d="M{x + 13 * u:g} {y + 6 * u:g}h{6 * u:g}v{7 * u:g}h{7 * u:g}v{6 * u:g}h{-7 * u:g}v{7 * u:g}h{-6 * u:g}v{-7 * u:g}h{-7 * u:g}v{-6 * u:g}h{7 * u:g}z"/>')
-
-
 def save(name, w, h, label, body, defs="", side=0, below=0):
     """`side` and `below` are transparent margins: GitHub leaves no other way to space images."""
     OUT.mkdir(exist_ok=True)
     head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-side:g} 0 {w + 2 * side:g} {h + below:g}" width="{w + 2 * side:g}" height="{h + below:g}" role="img" aria-label="{escape(label, {chr(34): "&quot;"})}">'
     (OUT / f"{name}.svg").write_text(f"{head}{'<defs>' + defs + '</defs>' if defs else ''}{body}</svg>\n")
-
-
-# Banner
-
-def banner(theme, narrow):
-    c = THEMES[theme]
-    w, h = (400, 330) if narrow else (846, 268)
-    pad = 28 if narrow else 44
-    # The cells of the mark as a texture, fading from the top as on the site.
-    defs = (f'<pattern id="cells" width="31" height="31" patternUnits="userSpaceOnUse">{rect(4.5, 4.5, 22, 22, 6, PAPER, "fill-opacity=" + chr(34) + ".05" + chr(34))}</pattern>'
-            '<radialGradient id="fade" cx=".5" cy="0" r="1"><stop offset=".3" stop-color="#fff"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/></radialGradient>'
-            f'<mask id="top"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask>')
-    body = rect(0, 0, w, h, 24, c["nuit"]) + f'<rect width="{w}" height="{h}" rx="24" fill="url(#cells)" mask="url(#top)"/>'
-
-    region = "French-speaking Switzerland"
-    top = pad - 4
-    label = measure(region, 14, weight=500)
-    body += rect(pad, top, 12 + 14 + 9 + label + 15, 32, 16, PAPER, 'fill-opacity=".1"') + flag(pad + 12, top + 9, 14)
-    body += text(region, pad + 35, top + 21, 14, PAPER, weight=500)
-
-    size, step = (39, 43) if narrow else (47, 52)
-    lines = ["Data,", "applications,", "cloud and AI"] if narrow else ["Data, applications,", "cloud and AI"]
-    y = top + 32 + (52 if narrow else 58)
-    for i, line in enumerate(lines):
-        body += text(line, pad - 2, y + i * step, size, PAPER, tracking=-.02)
-
-    cap = 15
-    scale = cap / 58  # the capitals of the drawn wordmark are 58 units high
-    word = f'<path fill="{PAPER}" fill-rule="evenodd" transform="translate({{x:.2f}} {{y:.2f}}) scale({scale:.4f})" d="{WORDMARKS["peringer"]["d"]}"/>'
-    base = h - pad + 2
-    body += word.format(x=pad - 26 * scale, y=base - 97 * scale)
-    if narrow:
-        body += mark(w - pad - 82, h - pad - 78, 88, PAPER, NODE)
-    else:
-        body += mark(w - pad - 172, (h - 184) / 2, 184, PAPER, NODE)
-    save(f"banner{'-narrow' if narrow else ''}-{theme}", w, h, "PERINGER, data, applications, cloud and AI in French-speaking Switzerland", body, defs, side=3)
 
 
 # Buttons
@@ -302,12 +251,10 @@ def stack(theme, narrow):
 if __name__ == "__main__":
     for theme in THEMES:
         for narrow in (False, True):
-            banner(theme, narrow)
             stack(theme, narrow)
         button(theme, "site", "peringer.ch", filled=True)
         button(theme, "apps", "Applications")
         button(theme, "lab", "AI lab")
-        button(theme, "contact", "Ask for a first conversation")
     for app in APPS:
         card(app)
     for file in sorted(OUT.glob("*.svg")):
