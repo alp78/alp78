@@ -227,9 +227,9 @@ def card(app):
 # Technologies
 
 STACK = [
-    ("Cloud", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("infomaniak.svg", "Infomaniak"), ("azure-functions.svg", "Azure Functions"), ("cloud-run.svg", "Cloud Run"), ("linux.webp", "Linux"), ("windows-server.svg", "Windows Server"), ("proxmox.svg", "Proxmox"), ("pure-storage.svg", "Pure Storage"), (None, "Veeam")]),
-    ("DevOps", [("docker.svg", "Docker"), ("kubernetes.webp", "Kubernetes"), ("openshift.svg", "OpenShift"), ("terraform.svg", "Terraform"), ("gitlab.svg", "GitLab CI/CD"), ("github.svg", "GitHub Actions"), ("octopus-deploy.svg", "Octopus Deploy"), (None, "Splunk")]),
-    ("Data", [("sql-server.webp", "SQL Server"), ("postgresql.webp", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("snowflake.svg", "Snowflake"), ("redshift.svg", "Redshift"), ("teradata.svg", "Teradata"), (None, "Oracle"), ("mongodb.svg", "MongoDB"), ("redis.svg", "Redis"), ("sqlite.svg", "SQLite"), ("kafka.svg", "Kafka"), ("spark.svg", "Spark"), ("airflow.svg", "Airflow"), ("dbt.webp", "dbt"), ("data-factory.svg", "Data Factory")]),
+    ("Cloud", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("infomaniak.svg", "Infomaniak"), ("azure-functions.svg", "Azure Functions"), ("cloud-run.svg", "Cloud Run"), ("linux.webp", "Linux"), ("windows-server.svg", "Windows Server"), ("proxmox.svg", "Proxmox"), ("pure-storage.svg", "Pure Storage"), ("veeam.webp", "Veeam")]),
+    ("DevOps", [("docker.svg", "Docker"), ("kubernetes.webp", "Kubernetes"), ("openshift.svg", "OpenShift"), ("terraform.svg", "Terraform"), ("gitlab.svg", "GitLab CI/CD"), ("github.svg", "GitHub Actions"), ("octopus-deploy.svg", "Octopus Deploy"), ("splunk.webp", "Splunk")]),
+    ("Data", [("sql-server.webp", "SQL Server"), ("postgresql.webp", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("snowflake.svg", "Snowflake"), ("redshift.svg", "Redshift"), ("teradata.svg", "Teradata"), ("oracle.webp", "Oracle"), ("mongodb.svg", "MongoDB"), ("redis.svg", "Redis"), ("sqlite.svg", "SQLite"), ("kafka.svg", "Kafka"), ("spark.svg", "Spark"), ("airflow.svg", "Airflow"), ("dbt.webp", "dbt"), ("data-factory.svg", "Data Factory")]),
     ("Analytics", [("power-bi.svg", "Power BI"), ("tableau.svg", "Tableau"), ("looker.svg", "Looker Studio"), ("google-analytics.svg", "Google Analytics"), ("r.svg", "R"), ("pandas.svg", "pandas"), ("scikit-learn.svg", "scikit-learn")]),
     ("Programming", [("python.svg", "Python"), ("dotnet.svg", ".NET"), ("csharp.svg", "C#"), ("javascript.svg", "JavaScript"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift"), ("rust.svg", "Rust"), ("powershell.svg", "PowerShell"), ("bash.svg", "Bash"), ("fastapi.svg", "FastAPI")]),
     ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI"), ("gemini.webp", "Gemini"), ("copilot.svg", "Copilot"), ("openai.svg", "Codex"), ("llama.svg", "Llama"), ("n8n.svg", "n8n"), ("zapier.svg", "Zapier")]),
@@ -241,16 +241,11 @@ PILL_H, PILL_GAP, PILL_TEXT = 22, 5, 12
 
 
 def pill(x, y, logo, name, c):
-    """A small logo on a white disc, so that a black logo stays visible on a dark pill.
-
-    A logo that is only a word is unreadable at this size: the pill then holds the name alone.
-    """
-    start = 22.5 if logo else 9
-    w = start + measure(name, PILL_TEXT, weight=500) + 8.5
+    """A small logo on a white disc, so that a black logo stays visible on a dark pill."""
+    w = 22.5 + measure(name, PILL_TEXT, weight=500) + 8.5
     body = rect(x, y, w, PILL_H, PILL_H / 2, c["panel"])
-    if logo:
-        body += f'<circle cx="{x + 11:g}" cy="{y + 11:g}" r="8.4" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 5.25, y + 5.25, 11.5, 11.5)
-    return w, body + text(name, x + start, y + 15.3, PILL_TEXT, c["ink"], weight=500)
+    body += f'<circle cx="{x + 11:g}" cy="{y + 11:g}" r="8.4" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 5.25, y + 5.25, 11.5, 11.5)
+    return w, body + text(name, x + 22.5, y + 15.3, PILL_TEXT, c["ink"], weight=500)
 
 
 def stack(name, c, phone=False):
