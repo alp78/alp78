@@ -220,34 +220,51 @@ def card(app):
 # Technologies
 
 STACK = [
-    ("Cloud and infrastructure", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("terraform.svg", "Terraform"), ("docker.svg", "Docker"), ("kubernetes.svg", "Kubernetes"), ("linux.webp", "Linux")]),
-    ("Data", [("sql-server.svg", "SQL Server"), ("postgresql.svg", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("dbt.png", "dbt"), ("snowflake.svg", "Snowflake"), ("airflow.svg", "Airflow")]),
-    ("Programming", [("dotnet.svg", ".NET"), ("python.svg", "Python"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift"), ("rust.svg", "Rust"), ("javascript.svg", "JavaScript")]),
-    ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI"), ("copilot.svg", "Copilot"), ("n8n.svg", "n8n")]),
+    ("Cloud", [("azure.svg", "Azure"), ("gcp.svg", "GCP"), ("infomaniak.svg", "Infomaniak"), ("azure-functions.svg", "Azure Functions"), ("cloud-run.svg", "Cloud Run"), ("linux.webp", "Linux"), ("windows-server.svg", "Windows Server"), ("proxmox.svg", "Proxmox"), ("pure-storage.svg", "Pure Storage"), (None, "Veeam")]),
+    ("DevOps", [("docker.svg", "Docker"), ("kubernetes.webp", "Kubernetes"), ("openshift.svg", "OpenShift"), ("terraform.svg", "Terraform"), ("gitlab.svg", "GitLab CI/CD"), ("github.svg", "GitHub Actions"), ("octopus-deploy.svg", "Octopus Deploy"), (None, "Splunk")]),
+    ("Data", [("sql-server.webp", "SQL Server"), ("postgresql.webp", "PostgreSQL"), ("bigquery.svg", "BigQuery"), ("snowflake.svg", "Snowflake"), ("redshift.svg", "Redshift"), ("teradata.svg", "Teradata"), (None, "Oracle"), ("mongodb.svg", "MongoDB"), ("redis.svg", "Redis"), ("sqlite.svg", "SQLite"), ("kafka.svg", "Kafka"), ("spark.svg", "Spark"), ("airflow.svg", "Airflow"), ("dbt.webp", "dbt"), ("data-factory.svg", "Data Factory")]),
+    ("Analytics", [("power-bi.svg", "Power BI"), ("tableau.svg", "Tableau"), ("looker.svg", "Looker Studio"), ("google-analytics.svg", "Google Analytics"), ("r.svg", "R"), ("pandas.svg", "pandas"), ("scikit-learn.svg", "scikit-learn")]),
+    ("Programming", [("python.svg", "Python"), ("dotnet.svg", ".NET"), ("csharp.svg", "C#"), ("javascript.svg", "JavaScript"), ("kotlin.svg", "Kotlin"), ("swift.svg", "Swift"), ("rust.svg", "Rust"), ("powershell.svg", "PowerShell"), ("bash.svg", "Bash"), ("fastapi.svg", "FastAPI")]),
+    ("AI", [("claude-code.svg", "Claude Code"), ("mcp.svg", "MCP"), ("langchain.svg", "LangChain"), ("vertex-ai.svg", "Vertex AI"), ("gemini.webp", "Gemini"), ("copilot.svg", "Copilot"), ("openai.svg", "Codex"), ("llama.svg", "Llama"), ("n8n.svg", "n8n"), ("zapier.svg", "Zapier")]),
+    ("Business", [("microsoft-365.svg", "Microsoft 365"), ("sharepoint.svg", "SharePoint"), ("intune.svg", "Intune"), ("entra-id.svg", "Entra ID"), ("business-central.webp", "Business Central"), ("salesforce.svg", "Salesforce"), ("sap.svg", "SAP")]),
 ]
 
 
+PILL_H, PILL_GAP = 22, 4
+
+
+def pill(x, y, logo, name, c):
+    """A small logo on a white disc, so that a black logo stays visible in the dark theme.
+
+    A logo that is only a word is unreadable at this size: the pill then holds the name alone.
+    """
+    start = 22.5 if logo else 9
+    w = start + measure(name, 11.5, weight=500) + 8.5
+    body = rect(x, y, w, PILL_H, PILL_H / 2, c["panel"])
+    if logo:
+        body += f'<circle cx="{x + 11:g}" cy="{y + 11:g}" r="8.5" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 5.25, y + 5.25, 11.5, 11.5)
+    return w, body + text(name, x + start, y + 15.1, 11.5, c["ink"], weight=500)
+
+
 def stack(theme, narrow):
+    """One group per line: its name on the left, or above on a phone, then its pills."""
     c = THEMES[theme]
-    columns, w, gap = (2, 400, 10) if narrow else (4, 846, 14)
-    pw = (w - gap * (columns - 1)) / columns
-    # The panels of one row share the height of its longest list.
-    rows = [STACK[i:i + columns] for i in range(0, len(STACK), columns)]
-    heights = [62 + 44 * max(len(items) for _, items in row) for row in rows]
-    h = sum(heights) + gap * (len(rows) - 1)
-    pad = 18
-    body = ""
-    for i, (title, items) in enumerate(STACK):
-        row, column = divmod(i, columns)
-        x, y, ph = column * (pw + gap), sum(heights[:row]) + row * gap, heights[row]
-        body += rect(x, y, pw, ph, 22, c["panel"]) + text(title, x + pad, y + 32, 14.5, c["accent"])
-        for j, (logo, name) in enumerate(items):
-            ty = y + 48 + j * 44
-            body += rect(x + pad, ty, 34, 34, 34 * 6 / 22, "#fff", f'stroke="{c["line"]}" stroke-opacity=".4"')
-            body += picture(HERE / "logos" / logo, x + pad + 6, ty + 6, 22, 22)
-            body += text(name, x + pad + 45, ty + 22.5, 16, c["ink"], weight=500)
+    w, left, above, between = (330, 0, 17, 9) if narrow else (846, 84, 0, 7)
+    y, body = 0, ""
+    for title, items in STACK:
+        body += text(title, 0, y + (11 if narrow else 15.3), 12, c["accent"])
+        y += above
+        x = left
+        for logo, name in items:
+            width, drawing = pill(x, y, logo, name, c)
+            if x + width > w:
+                x, y = left, y + PILL_H + PILL_GAP
+                width, drawing = pill(x, y, logo, name, c)
+            body += drawing
+            x += width + PILL_GAP
+        y += PILL_H + between
     names = "; ".join(f"{title}: {', '.join(n for _, n in items)}" for title, items in STACK)
-    save(f"technologies{'-narrow' if narrow else ''}-{theme}", w, h, names, body, side=3)
+    save(f"technologies{'-narrow' if narrow else ''}-{theme}", w, y - between, names, body, side=3)
 
 
 if __name__ == "__main__":
