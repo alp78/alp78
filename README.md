@@ -1,10 +1,3 @@
-<p><a href="https://peringer.ch/en/"><picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/banner-narrow-dark.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/banner-narrow-light.svg">
-  <img src="assets/banner-light.svg" alt="PERINGER, data, applications, cloud and AI in French-speaking Switzerland" width="824">
-</picture></a></p>
-
 Architecture and development of data platforms, AI agents and business software for organisations in French-speaking Switzerland.
 
 Architecture et développement de plateformes de données, d’agents IA et de logiciels métier pour les organisations de Suisse romande. [Site en français](https://peringer.ch/)
