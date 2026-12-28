@@ -21,8 +21,7 @@ The companies, people and prices in the images are fictional.
 ## Technologies
 
 <p><a href="https://peringer.ch/en/solutions/"><picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/technologies-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/technologies-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/technologies-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/technologies-narrow-light.svg">
   <img src="assets/technologies-light.svg" alt="Cloud: Azure, GCP, Infomaniak, Azure Functions, Cloud Run, Linux, Windows Server, Proxmox, Pure Storage, Veeam. DevOps: Docker, Kubernetes, OpenShift, Terraform, GitLab CI/CD, GitHub Actions, Octopus Deploy, Splunk. Data: SQL Server, PostgreSQL, BigQuery, Snowflake, Redshift, Teradata, Oracle, MongoDB, Redis, SQLite, Kafka, Spark, Airflow, dbt, Data Factory. Analytics: Power BI, Tableau, Looker Studio, Google Analytics, R, pandas, scikit-learn. Programming: Python, .NET, C#, JavaScript, Kotlin, Swift, Rust, PowerShell, Bash, FastAPI. AI: Claude Code, MCP, LangChain, Vertex AI, Gemini, Copilot, Codex, Llama, n8n, Zapier. Business: Microsoft 365, SharePoint, Intune, Entra ID, Business Central, Salesforce, SAP." width="824">
 </picture></a></p>

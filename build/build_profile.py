@@ -7,8 +7,13 @@
 Run with: uv run build/build_profile.py
 
 Text is written as outlines, because an SVG shown by GitHub cannot load a font.
-The buttons and the technologies have a light and a dark version, and the
-technologies have one for phones. The README chooses between them with <picture>.
+The buttons and the technologies have a light and a dark version. The README
+chooses between them with <picture>.
+
+The technologies also have one image for phones, the same in both themes. When a
+visitor has fixed a theme in GitHub's settings, GitHub replaces every rule that
+names a colour scheme with "always" or "never". A rule that also limits the width
+loses that limit, and the phone image fills a desktop page.
 """
 import base64
 import io
@@ -27,8 +32,10 @@ WORDMARKS = json.loads((HERE / "marks/wordmarks.json").read_text())
 # The colours of peringer.ch, light and dark.
 THEMES = {
     "light": dict(ink="#213140", accent="#12648a", on_accent="#fbfcfd", panel="#e9edf1", line="#909ba5"),
-    "dark": dict(ink="#dde5ec", accent="#6fb9dc", on_accent="#121a22", panel="#1c2833", line="#7f8c98"),
+    "dark": dict(ink="#dde5ec", accent="#6fb9dc", on_accent="#121a22", panel="#2e4153", line="#7f8c98"),
 }
+# Readable on a white page and on every dark one.
+PHONE = dict(ink="#f2f5f8", panel="#2e4153", accent="#2b83ab")
 
 
 # Text
@@ -230,50 +237,49 @@ STACK = [
 ]
 
 
-PILL_H, PILL_GAP = 17, 4
+PILL_H, PILL_GAP, PILL_TEXT = 19, 4, 10.5
 
 
 def pill(x, y, logo, name, c):
-    """A small logo on a white disc, so that a black logo stays visible in the dark theme.
+    """A small logo on a white disc, so that a black logo stays visible on a dark pill.
 
     A logo that is only a word is unreadable at this size: the pill then holds the name alone.
     """
-    start = 17.5 if logo else 7
-    w = start + measure(name, 9, weight=500) + 7
+    start = 19.5 if logo else 8
+    w = start + measure(name, PILL_TEXT, weight=500) + 7.5
     body = rect(x, y, w, PILL_H, PILL_H / 2, c["panel"])
     if logo:
-        body += f'<circle cx="{x + 8.5:g}" cy="{y + 8.5:g}" r="6.5" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 4, y + 4, 9, 9)
-    return w, body + text(name, x + start, y + 11.7, 9, c["ink"], weight=500)
+        body += f'<circle cx="{x + 9.5:g}" cy="{y + 9.5:g}" r="7.3" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 4.5, y + 4.5, 10, 10)
+    return w, body + text(name, x + start, y + 13.2, PILL_TEXT, c["ink"], weight=500)
 
 
-def stack(theme, narrow):
+def stack(name, c, phone=False):
     """One group per line: its name on the left, or above on a phone, then its pills."""
-    c = THEMES[theme]
-    w, left, above, between = (330, 0, 14, 7) if narrow else (846, 66, 0, 5)
+    w, left, above, between = (330, 0, 15, 8) if phone else (846, 74, 0, 6)
     y, body = 0, ""
     for title, items in STACK:
-        body += text(title, 0, y + (9 if narrow else 11.9), 9.5, c["accent"])
+        body += text(title, 0, y + (10 if phone else 13.3), 10.5, c["accent"])
         y += above
         x = left
-        for logo, name in items:
-            width, drawing = pill(x, y, logo, name, c)
+        for logo, label in items:
+            width, drawing = pill(x, y, logo, label, c)
             if x + width > w:
                 x, y = left, y + PILL_H + PILL_GAP
-                width, drawing = pill(x, y, logo, name, c)
+                width, drawing = pill(x, y, logo, label, c)
             body += drawing
             x += width + PILL_GAP
         y += PILL_H + between
     names = "; ".join(f"{title}: {', '.join(n for _, n in items)}" for title, items in STACK)
-    save(f"technologies{'-narrow' if narrow else ''}-{theme}", w, y - between, names, body, side=3)
+    save(f"technologies-{name}", w, y - between, names, body, side=3)
 
 
 if __name__ == "__main__":
     for theme in THEMES:
-        for narrow in (False, True):
-            stack(theme, narrow)
+        stack(theme, THEMES[theme])
         button(theme, "site", "peringer.ch", filled=True)
         button(theme, "apps", "Applications")
         button(theme, "lab", "AI lab")
+    stack("phone", PHONE, phone=True)
     for app in APPS:
         card(app)
     for file in sorted(OUT.glob("*.svg")):
