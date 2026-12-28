@@ -230,7 +230,7 @@ STACK = [
 ]
 
 
-PILL_H, PILL_GAP = 22, 4
+PILL_H, PILL_GAP = 17, 4
 
 
 def pill(x, y, logo, name, c):
@@ -238,21 +238,21 @@ def pill(x, y, logo, name, c):
 
     A logo that is only a word is unreadable at this size: the pill then holds the name alone.
     """
-    start = 22.5 if logo else 9
-    w = start + measure(name, 11.5, weight=500) + 8.5
+    start = 17.5 if logo else 7
+    w = start + measure(name, 9, weight=500) + 7
     body = rect(x, y, w, PILL_H, PILL_H / 2, c["panel"])
     if logo:
-        body += f'<circle cx="{x + 11:g}" cy="{y + 11:g}" r="8.5" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 5.25, y + 5.25, 11.5, 11.5)
-    return w, body + text(name, x + start, y + 15.1, 11.5, c["ink"], weight=500)
+        body += f'<circle cx="{x + 8.5:g}" cy="{y + 8.5:g}" r="6.5" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 4, y + 4, 9, 9)
+    return w, body + text(name, x + start, y + 11.7, 9, c["ink"], weight=500)
 
 
 def stack(theme, narrow):
     """One group per line: its name on the left, or above on a phone, then its pills."""
     c = THEMES[theme]
-    w, left, above, between = (330, 0, 17, 9) if narrow else (846, 84, 0, 7)
+    w, left, above, between = (330, 0, 14, 7) if narrow else (846, 66, 0, 5)
     y, body = 0, ""
     for title, items in STACK:
-        body += text(title, 0, y + (11 if narrow else 15.3), 12, c["accent"])
+        body += text(title, 0, y + (9 if narrow else 11.9), 9.5, c["accent"])
         y += above
         x = left
         for logo, name in items:
