@@ -237,7 +237,7 @@ STACK = [
 ]
 
 
-PILL_H, PILL_GAP, PILL_TEXT = 19, 4, 10.5
+PILL_H, PILL_GAP, PILL_TEXT = 22, 5, 12
 
 
 def pill(x, y, logo, name, c):
@@ -245,20 +245,20 @@ def pill(x, y, logo, name, c):
 
     A logo that is only a word is unreadable at this size: the pill then holds the name alone.
     """
-    start = 19.5 if logo else 8
-    w = start + measure(name, PILL_TEXT, weight=500) + 7.5
+    start = 22.5 if logo else 9
+    w = start + measure(name, PILL_TEXT, weight=500) + 8.5
     body = rect(x, y, w, PILL_H, PILL_H / 2, c["panel"])
     if logo:
-        body += f'<circle cx="{x + 9.5:g}" cy="{y + 9.5:g}" r="7.3" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 4.5, y + 4.5, 10, 10)
-    return w, body + text(name, x + start, y + 13.2, PILL_TEXT, c["ink"], weight=500)
+        body += f'<circle cx="{x + 11:g}" cy="{y + 11:g}" r="8.4" fill="#fff"/>' + picture(HERE / "logos" / logo, x + 5.25, y + 5.25, 11.5, 11.5)
+    return w, body + text(name, x + start, y + 15.3, PILL_TEXT, c["ink"], weight=500)
 
 
 def stack(name, c, phone=False):
     """One group per line: its name on the left, or above on a phone, then its pills."""
-    w, left, above, between = (330, 0, 15, 8) if phone else (846, 74, 0, 6)
+    w, left, above, between = (330, 0, 17, 9) if phone else (846, 84, 0, 7)
     y, body = 0, ""
     for title, items in STACK:
-        body += text(title, 0, y + (10 if phone else 13.3), 10.5, c["accent"])
+        body += text(title, 0, y + (11.5 if phone else 15.3), 12, c["accent"])
         y += above
         x = left
         for logo, label in items:
