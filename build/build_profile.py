@@ -154,7 +154,11 @@ APPS = {
                       line="Prospecting and client management for the Swiss market", systems="Windows, macOS and Linux"),
     "limen": dict(ground="#22334f", ink="#f0ede6", accent="#a68a64", name="Limen",
                   line="Handover records for homes in Switzerland, signed on one phone", systems="iPhone and iPad, on the App Store"),
+    "drymos": dict(ground="#1f4d3f", ink="#f3f6f1", accent="#7fc4a4", name="Drymos",
+                   line="Atlas of Swiss lakes, summits, forests and protected areas, without a connection", systems="iPhone and iPad, on the App Store"),
 }
+# Sold on the App Store: the mark is a picture, and Apple's badge replaces the arrow.
+MOBILE = ("limen", "drymos")
 
 
 def app_mark(app, ink, accent):
@@ -185,14 +189,14 @@ def card_picture(app, a):
         body += f'<path d="M{PAD + 18} {y + 72}H{PAD + SHOT_W - 18}" stroke="#c5d3d2"/>'
         body += text("[1] backup.txt, lines 1 to 3", PAD + 18, y + 95, 13, ink, "body", 600)
         return body, ""
-    if app == "limen":
+    if app in MOBILE:
         gap = 11
         w = (SHOT_W - 2 * gap) / 3
         defs, body = "", ""
         for i in range(3):
             x = PAD + i * (w + gap)
             defs += f'<clipPath id="phone{i}"><path d="M{x:g} {CARD_H}V{SHOT_Y + 12}a12 12 0 0 1 12-12h{w - 24:g}a12 12 0 0 1 12 12V{CARD_H}z"/></clipPath>'
-            body += picture(HERE / f"screenshots/limen-{i + 1}.webp", x, SHOT_Y, w, w * 500 / 360, f'clip-path="url(#phone{i})"')
+            body += picture(HERE / f"screenshots/{app}-{i + 1}.webp", x, SHOT_Y, w, w * 500 / 360, f'clip-path="url(#phone{i})"')
             body += f'<path fill="none" stroke="{a["ink"]}" stroke-opacity=".3" d="M{x:g} {CARD_H}V{SHOT_Y + 12}a12 12 0 0 1 12-12h{w - 24:g}a12 12 0 0 1 12 12V{CARD_H}"/>'
         return body, defs
     body = picture(HERE / f"screenshots/{app}.webp", PAD, SHOT_Y, SHOT_W, SHOT_H, 'preserveAspectRatio="xMidYMin slice" clip-path="url(#shot)"')
@@ -204,8 +208,11 @@ def card(app):
     a = APPS[app]
     defs = f'<clipPath id="card"><rect width="{CARD_W}" height="{CARD_H}" rx="22"/></clipPath>'
     body = rect(0, 0, CARD_W, CARD_H, 0, a["ground"])
-    if app == "limen":
-        body += picture(HERE / "marks/limen.webp", PAD, 22, 44, 44) + text("Limen", PAD + 56, 53, 25, a["ink"], weight=700)
+    if app in MOBILE:
+        if app == "drymos":
+            defs += f'<clipPath id="mark"><rect x="{PAD}" y="22" width="44" height="44" rx="10"/></clipPath>'
+        body += picture(HERE / f"marks/{app}.webp", PAD, 22, 44, 44, 'clip-path="url(#mark)"' if app == "drymos" else "")
+        body += text(a["name"], PAD + 56, 53, 25, a["ink"], weight=700)
     else:
         drawing, extra = app_mark(app, a["ink"], a["accent"])
         defs += extra
@@ -216,7 +223,13 @@ def card(app):
             body += f'<path fill="{a["accent"]}" transform="translate(144 83) scale({s:.4f})" d="{word["accent"]}"/>'
         body += "</g>"
     ax, ay = CARD_W - PAD - 15, 44
-    body += f'<circle cx="{ax}" cy="{ay}" r="15" fill="{a["ink"]}" fill-opacity=".12"/><path d="M{ax - 4.5} {ay + 4.5}l9-9m-7 0h7v7" fill="none" stroke="{a["ink"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    if app in MOBILE:
+        # Apple's artwork, unchanged, and large enough to stay near its 40 pixel minimum on a phone.
+        bh = 50
+        bw = bh * 119.66407 / 40
+        body += picture(HERE / "marks/app-store-badge.svg", CARD_W - PAD - bw, ay - bh / 2, bw, bh)
+    else:
+        body += f'<circle cx="{ax}" cy="{ay}" r="15" fill="{a["ink"]}" fill-opacity=".12"/><path d="M{ax - 4.5} {ay + 4.5}l9-9m-7 0h7v7" fill="none" stroke="{a["ink"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
     for i, line in enumerate(wrap(a["line"], SHOT_W, 18, weight=600)):
         body += text(line, PAD, 97 + i * 23, 18, a["ink"])
     body += text(a["systems"], PAD, 153, 14, a["ink"], "body", 450, opacity=.78)
@@ -274,6 +287,8 @@ if __name__ == "__main__":
         button(theme, "site", "peringer.ch", filled=True)
         button(theme, "apps", "Applications")
         button(theme, "lab", "AI lab")
+        button(theme, "limen", "Limen on peringer.ch")
+        button(theme, "drymos", "Drymos on peringer.ch")
     stack("phone", PHONE, phone=True)
     for app in APPS:
         card(app)
