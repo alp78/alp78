@@ -15,8 +15,6 @@ The companies, people and prices in the images are fictional.
 - [quantx](https://github.com/alp78/quantx), under the Apache 2.0 licence
 - [CorpusDock](https://github.com/alp78/CorpusDock), under the Apache 2.0 licence
 - [arpenteur](https://github.com/alp78/arpenteur), under the Apache 2.0 licence
-- [limen](https://github.com/alp78/limen) for Android
-- [limen-swift](https://github.com/alp78/limen-swift) for iPhone
 
 ## Technologies
 
