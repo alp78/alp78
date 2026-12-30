@@ -153,7 +153,7 @@ APPS = {
     "arpenteur": dict(ground="#6e1c1c", ink="#f6f1e8", accent="#d9a441", inset=8, name="Arpenteur",
                       line="Prospecting and client management for the Swiss market", systems="Windows, macOS and Linux"),
     "limen": dict(ground="#22334f", ink="#f0ede6", accent="#a68a64", name="Limen",
-                  line="Handover records for homes in Switzerland, signed on one phone", systems="Android and iPhone, in closed testing"),
+                  line="Handover records for homes in Switzerland, signed on one phone", systems="iPhone and iPad, on the App Store"),
 }
 
 
