@@ -7,8 +7,8 @@
 Run with: uv run build/build_profile.py
 
 Text is written as outlines, because an SVG shown by GitHub cannot load a font.
-The buttons and the technologies have a light and a dark version. The README
-chooses between them with <picture>.
+The technologies have a light and a dark version. The README chooses between
+them with <picture>.
 
 The technologies also have one image for phones, the same in both themes. When a
 visitor has fixed a theme in GitHub's settings, GitHub replaces every rule that
@@ -31,8 +31,8 @@ WORDMARKS = json.loads((HERE / "marks/wordmarks.json").read_text())
 
 # The colours of peringer.ch, light and dark.
 THEMES = {
-    "light": dict(ink="#213140", accent="#12648a", on_accent="#fbfcfd", panel="#e9edf1", line="#909ba5"),
-    "dark": dict(ink="#dde5ec", accent="#6fb9dc", on_accent="#121a22", panel="#2e4153", line="#7f8c98"),
+    "light": dict(ink="#213140", accent="#12648a", panel="#e9edf1", line="#909ba5"),
+    "dark": dict(ink="#dde5ec", accent="#6fb9dc", panel="#2e4153", line="#7f8c98"),
 }
 # Readable on a white page and on every dark one.
 PHONE = dict(ink="#f2f5f8", panel="#2e4153", accent="#2b83ab")
@@ -124,19 +124,6 @@ def save(name, w, h, label, body, defs="", side=0, below=0):
     OUT.mkdir(exist_ok=True)
     head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-side:g} 0 {w + 2 * side:g} {h + below:g}" width="{w + 2 * side:g}" height="{h + below:g}" role="img" aria-label="{escape(label, {chr(34): "&quot;"})}">'
     (OUT / f"{name}.svg").write_text(f"{head}{'<defs>' + defs + '</defs>' if defs else ''}{body}</svg>\n")
-
-
-# Buttons
-
-def button(theme, name, label, filled=False):
-    c = THEMES[theme]
-    w, h = round(measure(label, 15) + 40), 40
-    if filled:
-        body = rect(0, 0, w, h, 20, c["accent"])
-    else:
-        body = outline(w, h, 20, c["line"])
-    body += text(label, 20, 25.4, 15, c["on_accent"] if filled else c["ink"])
-    save(f"button-{name}-{theme}", w, h, label, body)
 
 
 # Application cards
@@ -284,8 +271,6 @@ def stack(name, c, phone=False):
 if __name__ == "__main__":
     for theme in THEMES:
         stack(theme, THEMES[theme])
-        button(theme, "limen", "Limen on peringer.ch")
-        button(theme, "drymos", "Drymos on peringer.ch")
     stack("phone", PHONE, phone=True)
     for app in APPS:
         card(app)
