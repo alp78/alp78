@@ -16,8 +16,6 @@ The companies, people and prices in the images are fictional.
 
 <a href="https://apps.apple.com/ch/app/limen-traditionis/id6817920270?l=en-GB"><img src="assets/app-limen.svg" alt="Limen on the App Store: handover records for homes in Switzerland, signed on one phone" width="410"></a> <a href="https://apps.apple.com/ch/app/drymos/id6851921044?l=en-GB"><img src="assets/app-drymos.svg" alt="Drymos on the App Store: atlas of Swiss lakes, summits, forests and protected areas, without a connection" width="410"></a>
 
-The home shown for Limen is fictional. Photographs of the wall stain by Lukas Beck and of Haglere by Arkelin, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aerial imagery © swisstopo.
-
 ## Technologies
 
 <p><a href="https://peringer.ch/en/solutions/"><picture>
