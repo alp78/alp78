@@ -4,8 +4,6 @@ Architecture and development of data platforms, AI agents and business software 
 
 <a href="https://peringer.ch/en/apps/quantx/"><img src="assets/app-quantx.svg" alt="QuantX: AI-powered automated trading system for the US stock market" width="410"></a> <a href="https://peringer.ch/en/apps/corpusdock/"><img src="assets/app-corpusdock.svg" alt="CorpusDock: your documents, consulted by AI that cites its sources" width="410"></a> <a href="https://peringer.ch/en/apps/arpenteur/"><img src="assets/app-arpenteur.svg" alt="Arpenteur: prospecting and client management for the Swiss market" width="410"></a>
 
-The companies, people and prices in the images are fictional.
-
 **Source code**
 
 - [quantx](https://github.com/alp78/quantx), under the Apache 2.0 licence
