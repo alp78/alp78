@@ -1,9 +1,5 @@
 Architecture and development of data platforms, AI agents and business software for organisations in French-speaking Switzerland.
 
-Architecture et développement de plateformes de données, d’agents IA et de logiciels métier pour les organisations de Suisse romande. [Site en français](https://peringer.ch/)
-
-<a href="https://peringer.ch/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-site-dark.svg"><img src="assets/button-site-light.svg" alt="peringer.ch" height="40"></picture></a> <a href="https://peringer.ch/en/apps/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-apps-dark.svg"><img src="assets/button-apps-light.svg" alt="Applications" height="40"></picture></a> <a href="https://peringer.ch/en/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-lab-dark.svg"><img src="assets/button-lab-light.svg" alt="AI lab" height="40"></picture></a>
-
 ## Open-source applications
 
 <a href="https://peringer.ch/en/apps/quantx/"><img src="assets/app-quantx.svg" alt="QuantX: AI-powered automated trading system for the US stock market" width="410"></a> <a href="https://peringer.ch/en/apps/corpusdock/"><img src="assets/app-corpusdock.svg" alt="CorpusDock: your documents, consulted by AI that cites its sources" width="410"></a> <a href="https://peringer.ch/en/apps/arpenteur/"><img src="assets/app-arpenteur.svg" alt="Arpenteur: prospecting and client management for the Swiss market" width="410"></a>

@@ -284,9 +284,6 @@ def stack(name, c, phone=False):
 if __name__ == "__main__":
     for theme in THEMES:
         stack(theme, THEMES[theme])
-        button(theme, "site", "peringer.ch", filled=True)
-        button(theme, "apps", "Applications")
-        button(theme, "lab", "AI lab")
         button(theme, "limen", "Limen on peringer.ch")
         button(theme, "drymos", "Drymos on peringer.ch")
     stack("phone", PHONE, phone=True)
